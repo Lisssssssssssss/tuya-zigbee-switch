@@ -295,9 +295,11 @@ void parse_config() {
                 switch_clusters[index].mode =
                     ZCL_ONOFF_CONFIGURATION_SWITCH_TYPE_MOMENTARY;
             }
-        } else if (entry[0] == 'T' && entry[1] == 'i' && entry[2] == 'm' && entry[3] == 'e' && entry[4] == 'r') {
-            // Custom Timer tag handled in relay_cluster.c
+        } else if (entry[0] == 'T' && entry[1] >= '0' && entry[1] <= '9') {
+            custom_timer_enabled = 1;
+            custom_on_time_sec = (uint16_t)parse_int(entry + 1);
         }
+
     }
 
     peripherals_init();
