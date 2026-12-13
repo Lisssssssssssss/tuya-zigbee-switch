@@ -220,10 +220,9 @@ void sync_indicator_led(zigbee_relay_cluster *cluster) {
                                         ZCL_ATTR_ONOFF_INDICATOR_STATE);
 }
 
-void relay_cluster_on( zigbee_relay_cluster * cluster) {
-    relay_on( cluster-> relay);
-    sync_indicator_led( cluster);
-
+void relay_cluster_on(zigbee_relay_cluster *cluster) {
+    relay_on(cluster->relay);
+    sync_indicator_led(cluster);
     if (is_leak_bridge_device()) {
         if (leak_bridge_auto_off_task.handler == NULL) {
             leak_bridge_auto_off_task.handler = (task_handler_t)leak_bridge_auto_off_handler;
@@ -231,10 +230,11 @@ void relay_cluster_on( zigbee_relay_cluster * cluster) {
         }
         hal_tasks_unschedule(&leak_bridge_auto_off_task);
         leak_bridge_auto_off_task.arg = cluster;
-        hal_tasks_schedule(&leak_bridge_auto_off_task, 1000);
+        uint32_t ms = (custom_on_time > 0) ? ((uint32_t)custom_on_time * 100) : 1000;
+        hal_tasks_schedule(&leak_bridge_auto_off_task, ms);
     }
-
 }
+
 
 void relay_cluster_off(zigbee_relay_cluster *cluster) {
     relay_off(cluster->relay);
