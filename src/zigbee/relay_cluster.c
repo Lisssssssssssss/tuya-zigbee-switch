@@ -345,6 +345,3 @@ void relay_cluster_handle_startup_mode(zigbee_relay_cluster *cluster) {
     sync_indicator_led(cluster);
 }
 
-
-    }
-}
