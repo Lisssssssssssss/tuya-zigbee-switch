@@ -7,19 +7,28 @@
 
 #include "hal/tasks.h"
 #include "device_config/config_nv.h"
-#include <string.h>
+
 
 static hal_task_t leak_bridge_auto_off_task = { 0 };
 
 static uint8_t is_leak_bridge_device(void) {
-    if (device_config_str.size == 0 || device_config_str.size >= sizeof(device_config_str.data)) {
+    const char *needle = "ZT2S_Leak_Bridge";
+    const uint16_t nlen = 16;
+    if (device_config_str.size < nlen) {
         return 0;
     }
-    char buf[129];
-    memcpy(buf, device_config_str.data, device_config_str.size);
-    buf[device_config_str.size] = '\0';
-    return (strstr(buf, "ZT2S_Leak_Bridge") != NULL) ? 1 : 0;
+    for (uint16_t i = 0; i <= device_config_str.size - nlen; i++) {
+        uint16_t j = 0;
+        while (j < nlen && device_config_str.data[i + j] == (uint8_t)needle[j]) {
+            j++;
+        }
+        if (j == nlen) {
+            return 1;
+        }
+    }
+    return 0;
 }
+
 
 static void leak_bridge_auto_off_handler(void *arg) {
     zigbee_relay_cluster *cluster = (zigbee_relay_cluster *)arg;
