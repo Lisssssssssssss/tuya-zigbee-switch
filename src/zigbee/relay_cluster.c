@@ -130,6 +130,10 @@ void relay_cluster_add_to_endpoint(zigbee_relay_cluster *cluster,
     endpoint->clusters[endpoint->cluster_count].cmd_callback    =
         relay_cluster_level_callback_trampoline;
     endpoint->cluster_count++;
+    uint8_t next_idx = cluster->indicator_led != NULL ? 4 : 2;
+    SETUP_ATTR(next_idx, 0x4001, ZCL_DATA_TYPE_UINT16, ATTR_WRITABLE, custom_on_time);
+    endpoint->clusters[endpoint->cluster_count].attribute_count = next_idx + 1;
+
 }
 
 hal_zigbee_cmd_result_t relay_cluster_callback_trampoline(uint8_t endpoint,
