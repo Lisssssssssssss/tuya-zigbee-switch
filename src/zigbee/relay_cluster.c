@@ -5,6 +5,29 @@
 #include "hal/nvm.h"
 #include "hal/printf_selector.h"
 
+#include "hal/tasks.h"
+#include "device_config/config_nv.h"
+#include <string.h>
+
+static hal_task_t leak_bridge_auto_off_task = { 0 };
+
+static uint8_t is_leak_bridge_device(void) {
+    if (device_config_str.size == 0 || device_config_str.size >= sizeof(device_config_str.data)) {
+        return 0;
+    }
+    char buf[129];
+    memcpy(buf, device_config_str.data, device_config_str.size);
+    buf[device_config_str.size] = '\0';
+    return (strstr(buf, "ZT2S_Leak_Bridge") != NULL) ? 1 : 0;
+}
+
+static void leak_bridge_auto_off_handler(void *arg) {
+    zigbee_relay_cluster *cluster = (zigbee_relay_cluster *)arg;
+    if (cluster != NULL && cluster->relay != NULL && cluster->relay->on) {
+        relay_cluster_off(cluster);
+    }
+}
+
 hal_zigbee_cmd_result_t relay_cluster_callback(zigbee_relay_cluster *cluster,
                                                uint8_t command_id,
                                                void *cmd_payload,
@@ -181,9 +204,21 @@ void sync_indicator_led(zigbee_relay_cluster *cluster) {
                                         ZCL_ATTR_ONOFF_INDICATOR_STATE);
 }
 
-void relay_cluster_on(zigbee_relay_cluster *cluster) {
-    relay_on(cluster->relay);
-    sync_indicator_led(cluster);
+void relay_cluster_on( zigbee_relay_cluster * cluster) {
+    relay_on( cluster-> relay);
+    sync_indicator_led( cluster);
+
+    if (is_leak_bridge_device()) {
+        if (leak_bridge_auto_off_task.handler == NULL) {
+            leak_bridge_auto_off_task.handler = (task_handler_t)leak_bridge_auto_off_handler;
+            hal_tasks_init(&leak_bridge_auto_off_task);
+        }
+        hal_tasks_unschedule(&leak_bridge_auto_off_task);
+        leak_bridge_auto_off_task.arg = cluster;
+        hal_tasks_schedule(&leak_bridge_auto_off_task, 1000);
+    }
+}
+
 }
 
 void relay_cluster_off(zigbee_relay_cluster *cluster) {
