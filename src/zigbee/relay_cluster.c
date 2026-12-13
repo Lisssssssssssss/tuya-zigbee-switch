@@ -13,13 +13,11 @@ static hal_task_t leak_bridge_auto_off_task = { 0 };
 
 static uint16_t custom_on_time = 10;
 
-static uint8_t is_leak_bridge_device(void) {
-    const char *needle = "Timer";
-    const uint16_t nlen = 5;
+
 
 static uint8_t is_leak_bridge_device(void) {
-  const char *needle = "Leak_Bridge";
-  const uint16_t nlen = 11; // Длина строки "Leak_Bridge" (11 символов)
+  const char *needle = "Timer";
+  const uint16_t nlen = 5; // Длина строки "Leak_Bridge" (11 символов)
   if (device_config_str.size < nlen) {
     return 0;
   }
