@@ -68,6 +68,9 @@ hal_zigbee_endpoint endpoints[10];
 uint16_t relay_pulse_ms = 100;
 uint16_t pulse_delay_ms = (uint16_t)-1;
 
+extern uint16_t custom_on_time_sec;
+extern uint8_t custom_timer_enabled;
+
 battery_t battery = {
     .pin         = HAL_INVALID_PIN,
     .voltage_min =            2000,
