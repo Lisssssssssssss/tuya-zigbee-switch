@@ -14,12 +14,6 @@ static hal_task_t leak_bridge_auto_off_task = { 0 };
 uint16_t custom_on_time_sec = 5;
 uint8_t custom_timer_enabled = 0;
 
-static uint8_t is_leak_bridge_device(void) {
-    return custom_timer_enabled;
-}
-
-
-
 
 static uint8_t is_leak_bridge_device(void) {
   const char *needle = "Timer";
@@ -118,8 +112,6 @@ void relay_cluster_add_to_endpoint(zigbee_relay_cluster *cluster,
                    ATTR_WRITABLE, cluster->indicator_state);
       }
 
-    uint8_t next_idx = cluster->indicator_led != NULL ? 4 : 2;
-    SETUP_ATTR(next_idx, 0x4001, ZCL_DATA_TYPE_UINT16, ATTR_WRITABLE, custom_on_time);
 
     endpoint->clusters[endpoint->cluster_count].cluster_id      = ZCL_CLUSTER_ON_OFF;
     endpoint->clusters[endpoint->cluster_count].attribute_count =
