@@ -9,9 +9,15 @@
 #include "device_config/config_nv.h"
 
 
-static hal_task_t leak_bridge_auto_off_task = { 0 };
 
-static uint16_t custom_on_time = 50;
+static hal_task_t leak_bridge_auto_off_task = { 0 };
+uint16_t custom_on_time_sec = 5;
+uint8_t custom_timer_enabled = 0;
+
+static uint8_t is_leak_bridge_device(void) {
+    return custom_timer_enabled;
+}
+
 
 
 
@@ -116,10 +122,11 @@ void relay_cluster_add_to_endpoint(zigbee_relay_cluster *cluster,
     SETUP_ATTR(next_idx, 0x4001, ZCL_DATA_TYPE_UINT16, ATTR_WRITABLE, custom_on_time);
 
     endpoint->clusters[endpoint->cluster_count].cluster_id      = ZCL_CLUSTER_ON_OFF;
-    endpoint->clusters[endpoint->cluster_count].attribute_count = next_idx + 1;
-    endpoint->clusters[endpoint->cluster_count].attributes      = cluster->attr_infos;
-    endpoint->clusters[endpoint->cluster_count].is_server       = 1;
-    endpoint->clusters[endpoint->cluster_count].cmd_callback    =
+    endpoint->clusters[endpoint->cluster_count].attribute_count =
+        cluster->indicator_led != NULL ? 4 : 2;
+    endpoint->clusters[endpoint->cluster_count].attributes   = cluster->attr_infos;
+    endpoint->clusters[endpoint->cluster_count].is_server    = 1;
+    endpoint->clusters[endpoint->cluster_count].cmd_callback =
         relay_cluster_callback_trampoline;
     endpoint->cluster_count++;
 
@@ -232,8 +239,9 @@ void relay_cluster_on(zigbee_relay_cluster *cluster) {
         }
         hal_tasks_unschedule(&leak_bridge_auto_off_task);
         leak_bridge_auto_off_task.arg = cluster;
-        uint32_t ms = (custom_on_time > 0) ? ((uint32_t)custom_on_time * 100) : 1000;
+        uint32_t ms = (custom_on_time_sec > 0) ? ((uint32_t)custom_on_time_sec * 1000) : 1000;
         hal_tasks_schedule(&leak_bridge_auto_off_task, ms);
+
     }
 }
 
