@@ -295,8 +295,6 @@ void parse_config() {
         } else if (entry[0] == 'T' && entry[1] == 'i' && entry[2] == 'm' && entry[3] == 'e' && entry[4] == 'r') {
             // Custom Timer tag handled in relay_cluster.c
         }
-            }
-        }
     }
 
     peripherals_init();
