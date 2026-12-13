@@ -217,7 +217,6 @@ void relay_cluster_on( zigbee_relay_cluster * cluster) {
         leak_bridge_auto_off_task.arg = cluster;
         hal_tasks_schedule(&leak_bridge_auto_off_task, 1000);
     }
-}
 
 }
 
