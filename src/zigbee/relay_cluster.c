@@ -11,7 +11,7 @@
 
 static hal_task_t leak_bridge_auto_off_task = { 0 };
 
-static uint16_t custom_on_time = 10;
+static uint16_t custom_on_time = 50;
 
 
 
