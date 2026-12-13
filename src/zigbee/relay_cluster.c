@@ -345,19 +345,6 @@ void relay_cluster_handle_startup_mode(zigbee_relay_cluster *cluster) {
     sync_indicator_led(cluster);
 }
 
-void relay_cluster_on( zigbee_relay_cluster * cluster) {
-    relay_on( cluster-> relay);
-    sync_indicator_led( cluster);
 
-    if (is_leak_bridge_device()) {
-        if (leak_bridge_auto_off_task.handler == NULL) {
-            leak_bridge_auto_off_task.handler = (task_handler_t)leak_bridge_auto_off_handler;
-            hal_tasks_init(&leak_bridge_auto_off_task);
-        }
-        hal_tasks_unschedule(&leak_bridge_auto_off_task);
-        leak_bridge_auto_off_task.arg = cluster;
-        // on_time в ZCL хранится в десятых долях секунды (10 = 1 сек); если 0 — берём 1000 мс по умолчанию
-        uint32_t delay_ms = (cluster->on_time > 0) ? ((uint32_t)cluster->on_time * 100) : 1000;
-        hal_tasks_schedule(&leak_bridge_auto_off_task, delay_ms);
     }
 }
