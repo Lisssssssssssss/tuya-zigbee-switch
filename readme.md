@@ -5,12 +5,32 @@
 
 ссылки для установки по аналогии, пример:
  <picture>
-   <img src="./docs/.images/ota.png" />
+   <img src="./docs/.images/OTA.png" />
  </picture>
-  https://raw.githubusercontent.com/Lisssssssssssss/tuya-zigbee-switch/refs/heads/main/zigbee2mqtt/ota/index_router.json
+<br> 
+<br>
 
- Re-download the custom [converters/](../zigbee2mqtt/converters/)
- 
+```
+https://raw.githubusercontent.com/Lisssssssssssss/tuya-zigbee-switch/refs/heads/main/zigbee2mqtt/ota/index_router.json
+```
+
+```
+https://raw.githubusercontent.com/Lisssssssssssss/tuya-zigbee-switch/refs/heads/main/zigbee2mqtt/ota/index_router-FORCE.json
+```
+
+
+```
+https://raw.githubusercontent.com/Lisssssssssssss/tuya-zigbee-switch/refs/heads/main/zigbee2mqtt/ota/index_end_device.json
+```
+
+```
+https://raw.githubusercontent.com/Lisssssssssssss/tuya-zigbee-switch/refs/heads/main/zigbee2mqtt/ota/index_end_device-FORCE.json
+```
+
+<br>
+
+ Re-download the custom [converters/](./zigbee2mqtt/converters/)
+
 
 # 🔓 Custom firmware for Tuya Zigbee switches
 
