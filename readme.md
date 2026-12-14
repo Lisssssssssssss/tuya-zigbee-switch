@@ -2,8 +2,8 @@
 
 #   Добавленные изменения:
  добавлен обратный отсчет (Countdown), изменения в версии1.1.03 
- 
 <br>
+
 #   Установка:
 <br><p>
 **1.**  Скачать новый switch_custom.js из  [converters/](./zigbee2mqtt/converters/)
