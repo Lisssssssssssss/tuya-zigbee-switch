@@ -1,13 +1,23 @@
 #  Это форк [romasku/tuya-zigbee-switch](https://github.com/romasku/tuya-zigbee-switch)
 
-Добавленные изменения:
+#   Добавленные изменения:
  в версии 1.1.03
-
-ссылки для установки по аналогии, пример:
+<br>
+#   Установка:
+<br><p>
+**1.**  Скачать новый switch_custom.js из  [converters/](./zigbee2mqtt/converters/)
+</br>
+</p>
+<br><p>
+ 
+**2.** Настроить OTA в zigbee2mqtt 
+<br>
+<br>
  <picture>
    <img src="./docs/.images/OTA.png" />
  </picture>
 <br> 
+cсылки для установки по аналогии:
 <br>
 
 ```
@@ -26,10 +36,16 @@ https://raw.githubusercontent.com/Lisssssssssssss/tuya-zigbee-switch/refs/heads/
 ```
 https://raw.githubusercontent.com/Lisssssssssssss/tuya-zigbee-switch/refs/heads/main/zigbee2mqtt/ota/index_end_device-FORCE.json
 ```
+</br>
+</p>
+<br><p>
+ 
+**3.** Выставить таймер отключения в секундах
 
-<br>
+</br>
+</p>
 
- Re-download the custom [converters/](./zigbee2mqtt/converters/)
+
 
 
 # 🔓 Custom firmware for Tuya Zigbee switches
