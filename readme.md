@@ -9,7 +9,7 @@
  </picture>
   https://raw.githubusercontent.com/Lisssssssssssss/tuya-zigbee-switch/refs/heads/main/zigbee2mqtt/ota/index_router.json
 
-
+ Re-download the custom [converters/](../zigbee2mqtt/converters/)
  
 
 # 🔓 Custom firmware for Tuya Zigbee switches
