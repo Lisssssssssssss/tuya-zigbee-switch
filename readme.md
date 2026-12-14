@@ -1,7 +1,8 @@
 #  Это форк [romasku/tuya-zigbee-switch](https://github.com/romasku/tuya-zigbee-switch)
 
 #   Добавленные изменения:
- в версии 1.1.03
+ добавлен обратный отсчет (Countdown), изменения в версии1.1.03 
+ 
 <br>
 #   Установка:
 <br><p>
