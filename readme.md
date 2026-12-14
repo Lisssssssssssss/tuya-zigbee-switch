@@ -1,6 +1,12 @@
 #  Это форк [romasku/tuya-zigbee-switch](https://github.com/romasku/tuya-zigbee-switch)
-[![GitHub issues](https://img.shields.io/github/issues/romasku/tuya-zigbee-switch.svg?label=Issues)](https://github.com/romasku/tuya-zigbee-switch/issues)
 
+Добавленные изменения:
+ в версии 1.1.03
+
+
+
+
+ 
 
 # 🔓 Custom firmware for Tuya Zigbee switches
 
