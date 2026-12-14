@@ -6,7 +6,7 @@
 #   Установка:
 <p>
  
-**1.**  Скачать новый switch_custom.js из  [converters/](./zigbee2mqtt/converters/)
+**1.**  Скачать новый **switch_custom.js** из  [converters/](./zigbee2mqtt/converters/)
 </p><p>
  
 **2.** Настроить OTA в zigbee2mqtt 
@@ -37,9 +37,10 @@ https://raw.githubusercontent.com/Lisssssssssssss/tuya-zigbee-switch/refs/heads/
 </p><p>
  
 **3.** Выставить таймер отключения в секундах
+
 ... вот например обратный таимер на 5 сек.
 
-<br><br>
+<br>
  <picture>
    <img src="./docs/.images/timer.png" />
  </picture>
