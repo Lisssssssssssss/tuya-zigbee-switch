@@ -4,7 +4,9 @@
  в версии 1.1.03
 
 ссылки для установки по аналогии, пример:
-
+ <picture>
+   <img src="./docs/.images/ota.png" />
+ </picture>
   https://raw.githubusercontent.com/Lisssssssssssss/tuya-zigbee-switch/refs/heads/main/zigbee2mqtt/ota/index_router.json
 
 
