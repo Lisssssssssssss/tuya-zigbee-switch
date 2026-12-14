@@ -3,8 +3,8 @@
 Добавленные изменения:
  в версии 1.1.03
 
-
-
+ссылки для установки по аналогии, пример:
+  https://raw.githubusercontent.com/Lisssssssssssss/tuya-zigbee-switch/refs/heads/main/zigbee2mqtt/ota/index_router.json
 
  
 
