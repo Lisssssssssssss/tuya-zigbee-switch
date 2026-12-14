@@ -3,23 +3,20 @@
 #   Добавленные изменения:
  добавлен обратный отсчет (Countdown), изменения в версии1.1.03 
 <br>
-
 #   Установка:
-<br><p>
+<p>
+ 
 **1.**  Скачать новый switch_custom.js из  [converters/](./zigbee2mqtt/converters/)
-</br>
-</p>
-<br><p>
+</p><p>
  
 **2.** Настроить OTA в zigbee2mqtt 
-<br>
-<br>
+<br><br>
  <picture>
    <img src="./docs/.images/OTA.png" />
  </picture>
-<br> 
+<br><br> 
 cсылки для установки по аналогии:
-<br>
+<br> 
 
 ```
 https://raw.githubusercontent.com/Lisssssssssssss/tuya-zigbee-switch/refs/heads/main/zigbee2mqtt/ota/index_router.json
@@ -37,20 +34,20 @@ https://raw.githubusercontent.com/Lisssssssssssss/tuya-zigbee-switch/refs/heads/
 ```
 https://raw.githubusercontent.com/Lisssssssssssss/tuya-zigbee-switch/refs/heads/main/zigbee2mqtt/ota/index_end_device-FORCE.json
 ```
-</br>
-</p>
-<br><p>
+</p><p>
  
 **3.** Выставить таймер отключения в секундах
 ... вот например обратный таимер на 5 сек.
+
+<br><br>
  <picture>
    <img src="./docs/.images/timer.png" />
  </picture>
-</br>
+<br><br><br>
 </p>
 
 #  Все остальное без изменений...
-</br></br></br>
+<br><br><br><br><br>
 
 # 🔓 Потдерживаемые устроиства Tuya Zigbee 
 
